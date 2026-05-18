@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VibeStore — Sinta a vibe, vista a vibe</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+  html { scroll-behavior: smooth; }
+  body { background: #faf7f2; color: #1a1a1a; }
+  body, button { font: inherit; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 18px 60px; background: #fff; border-bottom: 1px solid #eee; position: sticky; top: 0; z-index: 10; }
+  .logo { font-size: 1.6rem; font-weight: 800; background: linear-gradient(90deg, #ff5e62, #ff9966); -webkit-background-clip: text; color: transparent; }
+  nav ul { list-style: none; display: flex; gap: 24px; }
+  nav a { text-decoration: none; color: #333; font-weight: 500; }
+  nav a:hover, nav a:focus-visible { color: #ff5e62; outline: none; }
+  .icons { display: flex; align-items: center; gap: 16px; }
+  .icons button { background: transparent; border: none; cursor: pointer; font-size: 1.2rem; padding: 6px; border-radius: 50%; transition: background .2s, transform .2s; }
+  .icons button:hover, .icons button:focus-visible { background: rgba(255, 94, 98, 0.12); transform: translateY(-1px); outline: none; }
+  .hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 40px; padding: 80px 60px; background: linear-gradient(120deg, #ffecd2, #fcb69f); }
+  .hero-text { max-width: 480px; }
+  .hero-text h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1.05; margin-bottom: 18px; }
+  .hero-text p { font-size: 1.1rem; margin-bottom: 26px; color: #444; }
+  .btn { background: #1a1a1a; color: #fff; padding: 14px 28px; border: none; border-radius: 30px; font-weight: 600; cursor: pointer; transition: background .2s; }
+  .btn:hover, .btn:focus-visible { background: #ff5e62; outline: none; }
+  .hero-img { width: 320px; height: 320px; border-radius: 50%; background: rgba(255, 255, 255, .33); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; font-size: 5rem; }
+  main { padding-bottom: 40px; }
+  section.products { padding: 70px 60px; }
+  .section-title { text-align: center; font-size: 2rem; margin-bottom: 40px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+  .card { background: #fff; border-radius: 16px; padding: 20px; text-align: center; box-shadow: 0 4px 18px rgba(0, 0, 0, .05); transition: transform .2s, box-shadow .2s; }
+  .card:hover, .card:focus-within { transform: translateY(-6px); box-shadow: 0 8px 24px rgba(0, 0, 0, .1); }
+  .thumb { height: 160px; border-radius: 12px; background: linear-gradient(135deg, #ffd6e0, #ffe7c2); display: flex; align-items: center; justify-content: center; font-size: 3rem; margin-bottom: 14px; }
+  .card h3 { font-size: 1rem; margin-bottom: 6px; }
+  .price { color: #ff5e62; font-weight: 700; margin-bottom: 10px; }
+  .card button { background: #faf7f2; border: 1px solid #ddd; padding: 8px 14px; border-radius: 20px; cursor: pointer; transition: background .2s, color .2s; }
+  .card button:hover, .card button:focus-visible { background: #1a1a1a; color: #fff; outline: none; }
+  footer { background: #1a1a1a; color: #ccc; text-align: center; padding: 28px; margin-top: 40px; font-size: .9rem; }
+  @media (max-width: 900px) {
+    header { flex-wrap: wrap; justify-content: center; gap: 16px; }
+    .hero { padding: 60px 30px; }
+    section.products { padding: 50px 30px; }
+    header, .hero, section.products { padding-left: 20px; padding-right: 20px; }
+  }
+  @media (max-width: 640px) {
+    .hero-img { width: 260px; height: 260px; }
+    nav ul { flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .hero-text h1 { font-size: 2.4rem; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo">VibeStore</div>
+    <nav aria-label="Menu principal">
+      <ul>
+        <li><a href="#">Novidades</a></li>
+        <li><a href="#">Coleções</a></li>
+        <li><a href="#">Ofertas</a></li>
+        <li><a href="#">Sobre</a></li>
+      </ul>
+    </nav>
+    <div class="icons" aria-label="Ações rápidas">
+      <button type="button" aria-label="Buscar">🔍</button>
+      <button type="button" aria-label="Favoritos">❤️</button>
+      <button type="button" aria-label="Carrinho">🛒</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <h1 id="hero-title">Sinta a vibe. Vista a vibe.</h1>
+        <p>Peças exclusivas para quem vive intensamente cada momento. Frete grátis acima de R$199.</p>
+        <button type="button" class="btn">Comprar agora →</button>
+      </div>
+      <div class="hero-img" aria-hidden="true">🛍️</div>
+    </section>
+
+    <section class="products" aria-labelledby="products-title">
+      <h2 id="products-title" class="section-title">Mais desejados</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="thumb" aria-hidden="true">👕</div>
+          <h3>Camiseta Sunset</h3>
+          <div class="price">R$ 89,90</div>
+          <button type="button">Adicionar</button>
+        </article>
+        <article class="card">
+          <div class="thumb" aria-hidden="true">👟</div>
+          <h3>Tênis UrbanFlow</h3>
+          <div class="price">R$ 299,90</div>
+          <button type="button">Adicionar</button>
+        </article>
+        <article class="card">
+          <div class="thumb" aria-hidden="true">🧢</div>
+          <h3>Boné RetroWave</h3>
+          <div class="price">R$ 69,90</div>
+          <button type="button">Adicionar</button>
+        </article>
+        <article class="card">
+          <div class="thumb" aria-hidden="true">🎒</div>
+          <h3>Mochila NomadPro</h3>
+          <div class="price">R$ 249,90</div>
+          <button type="button">Adicionar</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 VibeStore — Feito com vibe boa ✨</footer>
+</body>
+</html>
